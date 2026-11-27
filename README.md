@@ -168,15 +168,15 @@ Mediana das 3 execuções (Lighthouse 13.6, Chrome 159 headless, Apple M5):
 
 ---
 
-## Deploy (Vercel)
+## Deploy (Netlify)
 
-O projeto já tem `vercel.json`, com rewrite SPA para acesso direto e refresh em qualquer rota, e cache dos assets.
+O projeto tem `netlify.toml` com build `npm run build`, saída `dist`, Node 22, fallback SPA (acesso direto e refresh em qualquer rota) e cache dos assets.
 
-1. Suba o repositório no GitHub.
-2. Em [vercel.com/new](https://vercel.com/new), importe o repositório. O framework é detectado como Vite, com build `npm run build` e saída `dist`.
+1. Em [app.netlify.com/start](https://app.netlify.com/start), escolha **GitHub** e selecione o repositório.
+2. As configurações vêm do `netlify.toml`. Clique em **Deploy**.
 3. Não precisa de variáveis: os mocks já vêm ativos no build de demonstração.
 
-Também funciona em Netlify ou Cloudflare Pages, configurando o fallback SPA para `/index.html`.
+Também funciona na Vercel (`vercel.json` incluso) ou no Cloudflare Pages, configurando o fallback SPA para `/index.html`.
 
 > **Nota:** navegadores ou webviews que bloqueiam Service Workers recarregam a página uma vez no *modo fallback* do MSW, que intercepta fetch/XHR na própria página. Ambientes que também impedem a interceptação de `WebSocket` mostram o aviso "Tempo real indisponível". Nesse caso, a aplicação continua funcionando com reconciliação via REST, e a tela do pedido pendente consulta o status periodicamente.
 
