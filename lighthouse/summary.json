@@ -1,0 +1,260 @@
+{
+  "environment": {
+    "date": "2026-11-27T17:35:35.697Z",
+    "node": "v22.23.2",
+    "os": "Darwin 25.6.0 (arm64)",
+    "cpu": "Apple M5",
+    "lighthouse": "13.6.0",
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "app": "kurio-nft-marketplace@0.0.0",
+    "conditions": "Build de produção (vite build + vite preview), cenário padrão dos mocks, perfis padrão do Lighthouse (mobile: Moto G Power emulado com throttling simulado 4G lento e CPU 4x; desktop: preset desktop), cache limpo a cada execução."
+  },
+  "targets": {
+    "performance": 90,
+    "accessibility": 95,
+    "best-practices": 95,
+    "seo": 90
+  },
+  "results": [
+    {
+      "page": "inicio",
+      "url": "/",
+      "profile": "mobile",
+      "median": {
+        "scores": {
+          "performance": 93,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 3226.8162,
+        "cls": 0,
+        "tbt": 8.5
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 87,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": 4064.2992000000004,
+            "cls": 0,
+            "tbt": 17
+          }
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 93,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": 3225.2732,
+            "cls": 0,
+            "tbt": 8
+          }
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 93,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": 3226.8162,
+            "cls": 0,
+            "tbt": 8.5
+          }
+        }
+      ]
+    },
+    {
+      "page": "inicio",
+      "url": "/",
+      "profile": "desktop",
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 690.2719999999999,
+        "cls": 0,
+        "tbt": 0
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": 690.2719999999999,
+            "cls": 0,
+            "tbt": 0
+          }
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": 696.857,
+            "cls": 0,
+            "tbt": 0
+          }
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": 662.6954000000001,
+            "cls": 0,
+            "tbt": 0
+          }
+        }
+      ]
+    },
+    {
+      "page": "detalhe",
+      "url": "/nft/nft-042",
+      "profile": "mobile",
+      "median": {
+        "scores": {
+          "performance": 85,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 4362.745800000001,
+        "cls": 0,
+        "tbt": 11
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 85,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": 4364.8272,
+            "cls": 0,
+            "tbt": 11
+          }
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 85,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": 4362.255,
+            "cls": 0,
+            "tbt": 13
+          }
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 85,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": 4362.745800000001,
+            "cls": 0,
+            "tbt": 10
+          }
+        }
+      ]
+    },
+    {
+      "page": "detalhe",
+      "url": "/nft/nft-042",
+      "profile": "desktop",
+      "median": {
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 856.4802,
+        "cls": 0,
+        "tbt": 0
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": 861.8861499999999,
+            "cls": 0,
+            "tbt": 0
+          }
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": 853.85175,
+            "cls": 0,
+            "tbt": 0
+          }
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": 856.4802,
+            "cls": 0,
+            "tbt": 0
+          }
+        }
+      ]
+    }
+  ]
+}
