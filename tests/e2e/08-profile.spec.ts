@@ -66,6 +66,9 @@ test.describe('8. Perfil, avatar, senha e carteiras com validação', () => {
     await primary.getByLabel('Endereço da carteira').fill('0xabc')
     await primary.getByRole('button', { name: 'Salvar carteira' }).click()
     await expect(primary.getByText(/Endereço inválido/)).toBeVisible()
+    // O formulário move o foco para o primeiro campo inválido; espera isso
+    // acontecer antes de digitar, senão o texto pode cair no campo errado.
+    await expect(primary.getByLabel('Endereço da carteira')).toBeFocused()
     await primary.getByLabel('Endereço da carteira').fill('0xA91F3c5e2B7d4F1a9C0e8B6d2A4f7E1c9B3dE82C')
     await primary.getByLabel('Apelido da carteira').fill('Principal 2')
     await primary.getByRole('button', { name: 'Salvar carteira' }).click()

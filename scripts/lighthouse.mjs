@@ -65,7 +65,14 @@ async function main() {
         for (let run = 1; run <= RUNS; run++) {
           const flags = { port: chrome.port, output: ['html', 'json'], logLevel: 'error', onlyCategories: CATEGORIES }
           const config = profile === 'desktop' ? desktopConfig : undefined
-          const result = await lighthouse(`${BASE}${page.path}`, flags, config)
+          // Erros do próprio Lighthouse (ex.: NO_NAVSTART) invalidam a medição:
+          // repete a execução em vez de registrar um resultado vazio.
+          let result
+          for (let attempt = 1; attempt <= 3; attempt++) {
+            result = await lighthouse(`${BASE}${page.path}`, flags, config)
+            if (!result.lhr.runtimeError) break
+            console.warn(`${page.id}-${profile}-run${run}: ${result.lhr.runtimeError.code}, repetindo (tentativa ${attempt})`)
+          }
           const lhr = result.lhr
           chromeVersion = lhr.environment?.hostUserAgent ?? chromeVersion
           const base = `${page.id}-${profile}-run${run}`

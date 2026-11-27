@@ -18,6 +18,8 @@ interface Conn {
   id: number
   io: Io
   userId: string | null
+  /** O cliente concluiu o handshake (já enviou session:join/leave). */
+  ready: boolean
   close: () => void
 }
 
@@ -57,6 +59,7 @@ export const realtimeHandlers = [
       id,
       io,
       userId: null,
+      ready: false,
       close: () => connection.client.close(1000, 'server close'),
     }
     connections.set(id, conn)
@@ -64,10 +67,12 @@ export const realtimeHandlers = [
     io.client.on('session:join', (_event, payload: { token?: string }) => {
       const session = payload?.token ? db().sessions[payload.token] : undefined
       conn.userId = session && session.expiresAt > now() ? session.userId : null
+      conn.ready = true
       io.client.emit('session:joined', { authenticated: Boolean(conn.userId) })
     })
     io.client.on('session:leave', () => {
       conn.userId = null
+      conn.ready = true
     })
 
     connection.client.addEventListener('close', () => {
@@ -110,7 +115,7 @@ onDbChange((change) => {
 })
 
 export const realtimeControl = {
-  connections: () => [...connections.values()].map((c) => ({ id: c.id, userId: c.userId })),
+  connections: () => [...connections.values()].map((c) => ({ id: c.id, userId: c.userId, ready: c.ready })),
   /** Reemite o último evento (mesmo eventId) para testar deduplicação. */
   replayLast(type?: RealtimeEvent['type']) {
     const event = [...history].reverse().find((e) => !type || e.type === type)

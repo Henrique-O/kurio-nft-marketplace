@@ -37,7 +37,6 @@ class RealtimeClient {
   private versions = new Map<string, number>()
   private state: ConnectionState = 'disconnected'
   private stateListeners = new Set<Listener>()
-  private hadConnection = false
   private changes = new Set<(e: NftUpdatedEvent) => void>()
 
   private starting = false
@@ -74,8 +73,9 @@ class RealtimeClient {
     socket.on('connect', () => {
       this.setState('connected')
       this.joinSession()
-      if (this.hadConnection) this.reconcile()
-      this.hadConnection = true
+      // Reconcilia em toda conexão, inclusive a primeira: eventos emitidos entre
+      // a leitura REST inicial e a assinatura do socket seriam perdidos.
+      this.reconcile()
     })
     socket.on('disconnect', () => this.setState('disconnected'))
     socket.on('connect_error', () => this.setState('disconnected'))
@@ -92,7 +92,6 @@ class RealtimeClient {
     this.socket.io.removeAllListeners()
     this.socket.disconnect()
     this.socket = null
-    this.hadConnection = false
     this.setState('disconnected')
   }
 
@@ -169,6 +168,11 @@ class RealtimeClient {
     qc.setQueryData<FeaturedResponse>(keys.featured, (old) =>
       old ? { hero: old.hero.map(patchSummary), spotlight: patchSummary(old.spotlight) } : old,
     )
+    // Uma leitura REST que já estava em andamento pode ter saído antes do evento
+    // e, ao chegar, sobrescreveria o cache com o valor antigo. Cancela e refaz.
+    for (const queryKey of [keys.nft(nftId), keys.catalogAll, keys.featured]) {
+      if (qc.isFetching({ queryKey }) > 0) void qc.invalidateQueries({ queryKey })
+    }
 
     // Carrinho e cotação dependem de preço/estoque: refaz a leitura na API.
     const carts = qc.getQueriesData<{ items: { nftId: string; name: string; unitPrice: string; editionId: string }[] }>({ queryKey: ['cart'] })

@@ -5,6 +5,7 @@ test.describe('10. Eventos duplicados/antigos, desconexão e retomada de pedido 
   test('eventos duplicados e antigos não regridem o estado', async ({ app, page }) => {
     await app.open('/nft/nft-042')
     await app.waitForSocket()
+    await expect(page.getByTestId('detail-price')).toHaveText('1.19 ETH')
     await app.setPrice('nft-042', '1.33', 'nft-042-1of50')
     await expect(page.getByTestId('detail-price')).toHaveText('1.33 ETH')
     // Duplicata (mesmo eventId) e evento com versão antiga (preço 0.01).

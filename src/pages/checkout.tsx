@@ -341,6 +341,8 @@ export function CheckoutPage() {
       )}
 
       <form onSubmit={openReview} noValidate className="grid gap-8 lg:grid-cols-[1fr_380px]">
+        {/* No mobile a ordem segue o frame do Figma: carteira, provedor, total e
+            confirmação primeiro; depois os NFTs e os dados do colecionador. */}
         <section aria-labelledby="collector-title">
           <h2 id="collector-title" className="mb-4 text-[14px] font-bold max-md:hidden">
             Perfil do colecionador
@@ -416,8 +418,8 @@ export function CheckoutPage() {
           )}
         </section>
 
-        <aside aria-labelledby="order-title" className="flex h-fit flex-col gap-4 lg:sticky lg:top-20">
-          <div className="rounded-lg border border-border bg-surface p-4">
+        <aside aria-labelledby="order-title" className="flex h-fit flex-col gap-4 max-md:order-first lg:sticky lg:top-20">
+          <div className="rounded-lg border border-border bg-surface p-4 max-md:order-last">
             <div className="mb-3 flex justify-between text-[12px] font-bold">
               <h2 id="order-title">Seus NFTs</h2>
               <span aria-hidden>Subtotal</span>

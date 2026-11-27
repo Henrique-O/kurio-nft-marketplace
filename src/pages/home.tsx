@@ -101,26 +101,38 @@ function Hero() {
           </div>
         </div>
         <div className="absolute -right-6 bottom-0 top-0 w-[46%] md:static md:w-auto">
-          {/* Mesmo elemento antes e depois dos dados: o primeiro destaque é conhecido
-              (asset pré-carregado), então a imagem não é recriada e o LCP não atrasa. */}
-          <Link to="/nft/$nftId" params={{ nftId: current?.id ?? 'nft-042' }} className="block h-full md:h-auto" aria-label={`Ver ${current?.name ?? 'NFT em destaque'}`}>
-            <NftImage
-              image={current?.image ?? 'emerald-ape'}
-              alt={`Arte do NFT ${current?.name ?? 'em destaque'}`}
-              priority
-              sizes="(min-width: 768px) 460px, 45vw"
-              className="h-full rounded-lg md:aspect-[1/1] md:h-auto md:max-h-[460px] md:rounded-xl"
-            />
-          </Link>
+          {current ? (
+            <Link to="/nft/$nftId" params={{ nftId: current.id }} className="block h-full md:h-auto" aria-label={`Ver ${current.name}`}>
+              <NftImage
+                image={current.image}
+                alt={`Arte do NFT ${current.name}`}
+                priority
+                sizes="(min-width: 768px) 460px, 45vw"
+                className="h-full rounded-lg md:aspect-[1/1] md:h-auto md:max-h-[460px] md:rounded-xl"
+              />
+            </Link>
+          ) : featured.isError ? (
+            <div className="flex h-full items-center justify-center rounded-lg bg-surface-2 p-3 text-center text-[11px] text-muted md:aspect-[1/1] md:max-h-[460px] md:rounded-xl">
+              Destaques indisponíveis no momento.
+            </div>
+          ) : (
+            <Skeleton className="h-full rounded-lg md:aspect-[1/1] md:h-auto md:max-h-[460px] md:rounded-xl" />
+          )}
         </div>
       </div>
       <div className="mt-3 flex justify-center gap-1 md:mt-[-36px] md:w-[52%]" role="group" aria-label="Destaques">
-        {(slides.length ? slides : [0, 1, 2]).map((s, i) => (
+        {slides.length === 0 &&
+          [0, 1, 2].map((i) => (
+            <span key={i} className="flex size-6 items-center justify-center" aria-hidden>
+              <span className="size-2 rounded-full bg-primary/20" />
+            </span>
+          ))}
+        {slides.map((s, i) => (
           <button
-            key={typeof s === 'number' ? s : s.id}
+            key={s.id}
             type="button"
             onClick={() => setIndex(i)}
-            aria-label={typeof s === 'number' ? `Destaque ${i + 1}` : `Mostrar ${s.name}`}
+            aria-label={`Mostrar ${s.name}`}
             aria-pressed={i === index}
             className="group flex size-6 items-center justify-center rounded-full"
           >

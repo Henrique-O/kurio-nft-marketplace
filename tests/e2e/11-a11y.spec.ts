@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures'
+import { ANA, expect, test } from './fixtures'
 
 test.describe('11. Teclado, foco de diálogos e validação de formulários', () => {
   test('link de pular conteúdo e navegação por teclado', async ({ app, page }) => {
@@ -39,6 +39,15 @@ test.describe('11. Teclado, foco de diálogos e validação de formulários', ()
     for (const path of ['/', '/nft/nft-042', '/carrinho', '/entrar']) {
       await app.open(path)
       await page.waitForLoadState('networkidle')
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+      expect(overflow, `overflow em ${path}`).toBeLessThanOrEqual(0)
+    }
+    // Telas privadas (perfil, carteiras, lista de interesse e pagamento).
+    await app.login(ANA)
+    for (const path of ['/perfil', '/perfil/carteiras', '/perfil/favoritos', '/pagamento']) {
+      await app.goto(path)
+      await page.waitForLoadState('networkidle')
+      await expect(page.locator('main')).not.toHaveAttribute('aria-busy', 'true')
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
       expect(overflow, `overflow em ${path}`).toBeLessThanOrEqual(0)
     }

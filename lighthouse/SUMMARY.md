@@ -1,6 +1,6 @@
 # Lighthouse — resumo (mediana de 3 execuções)
 
-Gerado em 2026-11-27T17:35:35.697Z · Lighthouse 13.6.0 · Node v22.23.2
+Gerado em 2026-11-27T19:53:22.665Z · Lighthouse 13.6.0 · Node v22.23.2
 
 Ambiente: Darwin 25.6.0 (arm64) · Apple M5
 
@@ -10,10 +10,10 @@ Condições: Build de produção (vite build + vite preview), cenário padrão d
 
 | Página | Perfil | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| inicio | mobile | 93 | 100 | 100 | 100 | 3227 ms | 0.000 | 9 ms |
-| inicio | desktop | 100 | 100 | 100 | 100 | 690 ms | 0.000 | 0 ms |
-| detalhe | mobile | 85 | 100 | 100 | 100 | 4363 ms | 0.000 | 11 ms |
-| detalhe | desktop | 99 | 100 | 100 | 100 | 856 ms | 0.000 | 0 ms |
+| inicio | mobile | 87 | 100 | 100 | 100 | 4142 ms | 0.000 | 14 ms |
+| inicio | desktop | 99 | 100 | 100 | 100 | 875 ms | 0.000 | 0 ms |
+| detalhe | mobile | 86 | 100 | 100 | 100 | 4213 ms | 0.000 | 11 ms |
+| detalhe | desktop | 99 | 100 | 100 | 100 | 833 ms | 0.000 | 0 ms |
 
 Metas: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90.
 

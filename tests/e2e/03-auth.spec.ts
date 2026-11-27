@@ -7,6 +7,7 @@ test.describe('3. Cadastro, login, expiração, logout e troca de usuário', () 
     await dialog.getByRole('button', { name: 'Criar conta' }).click()
     await expect(dialog.getByText('Informe um e-mail válido.')).toBeVisible()
     await expect(dialog.getByLabel('Nome de usuário')).toHaveAttribute('aria-invalid', 'true')
+    await expect(dialog.getByLabel('Nome de usuário')).toBeFocused()
 
     await dialog.getByLabel('Nome de usuário').fill('novo.colecionador')
     await dialog.getByLabel('E-mail').fill(ANA.email)

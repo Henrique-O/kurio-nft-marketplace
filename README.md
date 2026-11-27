@@ -16,6 +16,9 @@ Solução do **Desafio Frontend da Jungle Gaming**: marketplace de NFTs em React
 | E2E e regressão visual | Playwright |
 | Auditoria | Lighthouse |
 
+- **Aplicação publicada:** https://kurio-nft.netlify.app
+- **Repositório:** https://github.com/Henrique-O/kurio-nft-marketplace
+
 Detalhes de arquitetura, contratos e decisões estão em [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ---
@@ -124,7 +127,8 @@ npm run test:e2e
 - Projetos: **desktop** (Chromium 1440×900) e **mobile** (Pixel 7, 390×844).
 - Os testes de tempo real passam pelo `socket.io-client`. Os eventos são disparados no servidor simulado (`window.__kurioMock`), nunca direto no estado da interface.
 - O relógio é controlado com `page.clock` no cenário de expiração de sessão.
-- Saída: relatório HTML em `playwright-report/` e traces das falhas (`trace: retain-on-failure`).
+- Saída: relatório HTML em `playwright-report/` e traces das falhas (`trace: retain-on-failure`). Para abrir: `npm run test:e2e:report`.
+- O relatório HTML da última execução fica versionado em [`docs/playwright-report/`](docs/playwright-report/). Para abrir sem rodar os testes: `npx playwright show-report docs/playwright-report`. Os traces só são gerados quando um teste falha, e nessa execução nenhum falhou.
 - Regressão visual (início, detalhe, carrinho e pagamento, em desktop e mobile) com baselines versionadas em `tests/e2e/visual.spec.ts-snapshots/`. As baselines foram geradas em macOS; em outro sistema, rode `npm run test:e2e:update` uma vez.
 
 | # | Grupo | Arquivo |
@@ -159,16 +163,18 @@ Mediana das 3 execuções (Lighthouse 13.6, Chrome 159 headless, Apple M5):
 
 | Página | Perfil | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Início | mobile | **93** | 100 | 100 | 100 | 3,2 s | 0 | 9 ms |
-| Início | desktop | **100** | 100 | 100 | 100 | 0,7 s | 0 | 0 ms |
-| Detalhe | mobile | **85** | 100 | 100 | 100 | 4,4 s | 0 | 11 ms |
-| Detalhe | desktop | **99** | 100 | 100 | 100 | 0,9 s | 0 | 0 ms |
+| Início | mobile | **87** | 100 | 100 | 100 | 4,1 s | 0 | 14 ms |
+| Início | desktop | **99** | 100 | 100 | 100 | 0,9 s | 0 | 0 ms |
+| Detalhe | mobile | **86** | 100 | 100 | 100 | 4,2 s | 0 | 11 ms |
+| Detalhe | desktop | **99** | 100 | 100 | 100 | 0,8 s | 0 | 0 ms |
 
-**Abaixo da meta:** Performance do detalhe no mobile (85, meta 90). A causa está em [ARCHITECTURE.md › Performance](ARCHITECTURE.md#performance-e-lighthouse). Em resumo: o LCP do detalhe é a imagem do NFT, que só é conhecida depois da resposta da API. Na demonstração, essa API é o próprio MSW rodando no navegador, cujo pacote (~165 KB gzip) fica no caminho crítico sob o 4G lento simulado. Com uma API real, esse pacote sai do bundle.
+**Abaixo da meta:** Performance no mobile, no início (87) e no detalhe (86), com meta 90. A causa está em [ARCHITECTURE.md › Performance](ARCHITECTURE.md#performance-e-lighthouse). Em resumo: nas duas páginas o LCP é uma imagem que só é conhecida depois da resposta da API (o destaque do hero e a arte do NFT). Na demonstração, essa API é o próprio MSW rodando no navegador, cujo pacote (~165 KB gzip) fica no caminho crítico sob o 4G lento simulado. Com uma API real, esse pacote sai do bundle.
 
 ---
 
 ## Deploy (Netlify)
+
+Publicado em **https://kurio-nft.netlify.app**, com deploy automático a cada push na `main`.
 
 O projeto tem `netlify.toml` com build `npm run build`, saída `dist`, Node 22, fallback SPA (acesso direto e refresh em qualquer rota) e cache dos assets.
 
@@ -197,4 +203,5 @@ tests/e2e/      Playwright (12 grupos + regressão visual)
 scripts/        auditoria Lighthouse e otimização de imagens
 assets-src/     imagens originais exportadas do Figma
 lighthouse/     relatórios e resumo da auditoria
+docs/           relatório HTML da última execução do Playwright
 ```

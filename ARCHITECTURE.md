@@ -115,7 +115,7 @@ O servidor é um `ws.link('wss://realtime.kurio.test/*')` do MSW com `@mswjs/soc
 - **Respostas obsoletas:** cada consulta tem a própria chave (parâmetros diferentes nunca sobrescrevem outros) e recebe o `AbortSignal` do Query, repassado ao Axios para cancelar requisições antigas. O teste 1 cobre isso com o cenário `out-of-order`.
 - **Atualização otimista:** favoritar e desfavoritar fazem `onMutate` (cancela, salva o snapshot e escreve), `onError` (rollback e aviso) e `onSettled` (revalida).
 - **Estados:** todas as telas tratam carregamento (skeletons), vazio, erro com nova tentativa, sucesso e atualização em segundo plano (`aria-busy` e opacidade).
-- **Sincronização:** refetch ao focar a janela, invalidação após mutations e eventos, e reconciliação na reconexão do socket.
+- **Sincronização:** refetch ao focar a janela, invalidação após mutations e eventos, e reconciliação a cada conexão do socket, inclusive a primeira (fecha a janela entre a leitura REST inicial e a assinatura). Um evento que chega com uma leitura REST em andamento cancela e refaz essa leitura, para a resposta antiga não sobrescrever o valor novo.
 
 ## Sessão
 
@@ -173,12 +173,14 @@ O servidor é um `ws.link('wss://realtime.kurio.test/*')` do MSW com `@mswjs/soc
 Otimizações aplicadas:
 
 - Imagens do Figma (PNG de 2 MB) convertidas para WebP em 320/480/640/720/960 px com `srcset`/`sizes`, `width`/`height` fixos e `loading="lazy"` fora da dobra.
-- A imagem do hero e as fontes são pré-carregadas (`<link rel="preload">`). O hero renderiza a imagem do primeiro destaque sem esperar a API e mantém o mesmo elemento quando os dados chegam, para o LCP não ser recalculado.
+- As fontes são pré-carregadas (`<link rel="preload">`). O hero mostra um skeleton até `GET /nfts/featured` responder e só então renderiza a imagem do primeiro destaque, com `fetchpriority="high"`. O componente não tem nenhum destaque fixo no código: tudo vem da API. Essa escolha custa alguns pontos de LCP no mobile, porque a imagem só é descoberta depois da resposta.
 - Code splitting por rota, com chunks separados para React, TanStack e mocks. `socket.io-client` é importado sob demanda. A validação de search params usa funções próprias em vez de uma biblioteca de schemas (-25 KB gzip no bundle inicial).
 - Os mocks são carregados depois da primeira pintura, sem competir com os recursos críticos.
 - `min-height` no `<main>` evita que o rodapé se desloque enquanto o conteúdo carrega (CLS 0).
 
-**Resultado abaixo da meta:** Performance do **detalhe no mobile = 85** (meta 90; LCP ≈ 4,4 s simulado). Causa identificada nos relatórios (`lcp-breakdown`): a imagem do detalhe (o LCP) só é conhecida depois de `GET /api/nfts/:id`. Na demonstração, essa API é o MSW rodando no próprio navegador, cujo pacote (~165 KB gzip, entre MSW, interceptors e handlers) precisa ser baixado e executado antes da resposta. No 4G lento simulado (1,6 Mbps, CPU 4x), isso soma cerca de 1 s ao LCP. A auditoria não usa nenhuma simplificação exclusiva: o build auditado é o mesmo do deploy. Com uma API real, esse pacote sai do bundle. As demais combinações atingem as metas: início mobile 93, desktop 99–100, e Accessibility/Best Practices/SEO 100 em todas.
+**Resultado abaixo da meta:** Performance no **mobile: início = 87 e detalhe = 86** (meta 90; LCP ≈ 4,1–4,2 s simulado). Causa identificada nos relatórios (`lcp-breakdown`): nas duas páginas, a imagem do LCP só é conhecida depois da API (`GET /api/nfts/featured` no início e `GET /api/nfts/:id` no detalhe). Na demonstração, essa API é o MSW rodando no próprio navegador, cujo pacote (~165 KB gzip, entre MSW, interceptors e handlers) precisa ser baixado e executado antes da resposta. No 4G lento simulado (1,6 Mbps, CPU 4x), isso soma cerca de 1 s ao LCP.
+
+O início já chegou a 93 pré-carregando a imagem do primeiro destaque e mostrando-a antes da resposta da API. Abri mão disso porque deixava um destaque fixo no componente, e o enunciado pede que os componentes não contenham respostas fictícias. A auditoria não usa nenhuma simplificação exclusiva: o build auditado é o mesmo do deploy. Com uma API real, o pacote do MSW sai do bundle. As demais combinações atingem as metas: desktop 99 e Accessibility/Best Practices/SEO 100 em todas.
 
 ## Desvios do Figma e decisões de UX
 

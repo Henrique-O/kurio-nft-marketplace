@@ -25,7 +25,7 @@ dist-ssr
 
 # Testes e auditorias
 test-results/
-playwright-report/
+/playwright-report/
 blob-report/
 .env
 .env.local

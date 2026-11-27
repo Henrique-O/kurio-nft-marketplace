@@ -1,6 +1,6 @@
 {
   "environment": {
-    "date": "2026-11-27T17:35:35.697Z",
+    "date": "2026-11-27T19:53:22.665Z",
     "node": "v22.23.2",
     "os": "Darwin 25.6.0 (arm64)",
     "cpu": "Apple M5",
@@ -22,14 +22,14 @@
       "profile": "mobile",
       "median": {
         "scores": {
-          "performance": 93,
+          "performance": 87,
           "accessibility": 100,
           "best-practices": 100,
           "seo": 100
         },
-        "lcp": 3226.8162,
+        "lcp": 4141.729675,
         "cls": 0,
-        "tbt": 8.5
+        "tbt": 14
       },
       "runs": [
         {
@@ -41,37 +41,37 @@
             "seo": 100
           },
           "metrics": {
-            "lcp": 4064.2992000000004,
+            "lcp": 4141.729675,
             "cls": 0,
-            "tbt": 17
+            "tbt": 14
           }
         },
         {
           "run": 2,
           "scores": {
-            "performance": 93,
+            "performance": 87,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100
           },
           "metrics": {
-            "lcp": 3225.2732,
+            "lcp": 4140.815025,
             "cls": 0,
-            "tbt": 8
+            "tbt": 17
           }
         },
         {
           "run": 3,
           "scores": {
-            "performance": 93,
+            "performance": 87,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100
           },
           "metrics": {
-            "lcp": 3226.8162,
+            "lcp": 4143.34145,
             "cls": 0,
-            "tbt": 8.5
+            "tbt": 13
           }
         }
       ]
@@ -82,12 +82,12 @@
       "profile": "desktop",
       "median": {
         "scores": {
-          "performance": 100,
+          "performance": 99,
           "accessibility": 100,
           "best-practices": 100,
           "seo": 100
         },
-        "lcp": 690.2719999999999,
+        "lcp": 874.5440000000001,
         "cls": 0,
         "tbt": 0
       },
@@ -95,13 +95,13 @@
         {
           "run": 1,
           "scores": {
-            "performance": 100,
+            "performance": 99,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100
           },
           "metrics": {
-            "lcp": 690.2719999999999,
+            "lcp": 874.5440000000001,
             "cls": 0,
             "tbt": 0
           }
@@ -109,13 +109,13 @@
         {
           "run": 2,
           "scores": {
-            "performance": 100,
+            "performance": 99,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100
           },
           "metrics": {
-            "lcp": 696.857,
+            "lcp": 874.3032499999999,
             "cls": 0,
             "tbt": 0
           }
@@ -123,13 +123,13 @@
         {
           "run": 3,
           "scores": {
-            "performance": 100,
+            "performance": 99,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100
           },
           "metrics": {
-            "lcp": 662.6954000000001,
+            "lcp": 880.7125000000001,
             "cls": 0,
             "tbt": 0
           }
@@ -142,12 +142,12 @@
       "profile": "mobile",
       "median": {
         "scores": {
-          "performance": 85,
+          "performance": 86,
           "accessibility": 100,
           "best-practices": 100,
           "seo": 100
         },
-        "lcp": 4362.745800000001,
+        "lcp": 4213.3568000000005,
         "cls": 0,
         "tbt": 11
       },
@@ -155,43 +155,43 @@
         {
           "run": 1,
           "scores": {
-            "performance": 85,
+            "performance": 86,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100
           },
           "metrics": {
-            "lcp": 4364.8272,
+            "lcp": 4213.3568000000005,
             "cls": 0,
-            "tbt": 11
+            "tbt": 12
           }
         },
         {
           "run": 2,
           "scores": {
-            "performance": 85,
+            "performance": 86,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100
           },
           "metrics": {
-            "lcp": 4362.255,
+            "lcp": 4214.5716,
             "cls": 0,
-            "tbt": 13
+            "tbt": 7
           }
         },
         {
           "run": 3,
           "scores": {
-            "performance": 85,
+            "performance": 86,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100
           },
           "metrics": {
-            "lcp": 4362.745800000001,
+            "lcp": 4211.3607999999995,
             "cls": 0,
-            "tbt": 10
+            "tbt": 11
           }
         }
       ]
@@ -207,7 +207,7 @@
           "best-practices": 100,
           "seo": 100
         },
-        "lcp": 856.4802,
+        "lcp": 832.5066250000002,
         "cls": 0,
         "tbt": 0
       },
@@ -221,7 +221,7 @@
             "seo": 100
           },
           "metrics": {
-            "lcp": 861.8861499999999,
+            "lcp": 832.5066250000002,
             "cls": 0,
             "tbt": 0
           }
@@ -235,7 +235,7 @@
             "seo": 100
           },
           "metrics": {
-            "lcp": 853.85175,
+            "lcp": 835.347475,
             "cls": 0,
             "tbt": 0
           }
@@ -249,7 +249,7 @@
             "seo": 100
           },
           "metrics": {
-            "lcp": 856.4802,
+            "lcp": 831.96145,
             "cls": 0,
             "tbt": 0
           }

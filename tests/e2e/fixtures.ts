@@ -27,8 +27,9 @@ export class App {
     await this.page.evaluate((p) => window.__kurioMock!.setConfig(p), patch)
   }
 
+  /** Espera o cliente Socket.IO concluir o handshake, não só abrir o WebSocket. */
   async waitForSocket() {
-    await this.page.waitForFunction(() => (window.__kurioMock?.realtime.connections().length ?? 0) > 0)
+    await this.page.waitForFunction(() => window.__kurioMock?.realtime.connections().some((c) => c.ready) ?? false)
   }
 
   async waitForAuthenticatedSocket() {

@@ -24,8 +24,8 @@ export function ProfileLayout() {
     { label: 'Suporte', Icon: LifeBuoyIcon },
   ]
   return (
-    <div className="container-page grid gap-6 py-6 md:grid-cols-[220px_1fr] md:py-10">
-      <nav aria-label="Meu perfil" className="h-fit rounded-lg border border-border bg-surface py-3">
+    <div className="container-page grid grid-cols-[minmax(0,1fr)] gap-6 py-6 md:grid-cols-[220px_minmax(0,1fr)] md:py-10">
+      <nav aria-label="Meu perfil" className="h-fit min-w-0 rounded-lg border border-border bg-surface py-3">
         <p className="mb-2 px-3 text-[13px] font-bold">Meu perfil</p>
         <ul className="flex flex-col max-md:flex-row max-md:overflow-x-auto">
           {links.map(({ to, label, Icon }) => (
